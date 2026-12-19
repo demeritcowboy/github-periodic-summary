@@ -34,7 +34,7 @@ foreach(\$results->data->repository->pullRequests->edges as \$r) {
   echo "https://github.com/civicrm/civicrm-core/pull/{\$r->node->number}\\n";
   echo "Status: {\$r->node->state}\\n";
   echo "Updated: " . \$dt->format('Y-m-d H:i') . "\\n";
-  echo "{\$r->node->bodyText}\\n\\n========================\\n\\n";
+  echo substr(\$r->node->bodyText, 0, 1100) . "\\n\\n========================\\n\\n";
   \$cursor = \$r->cursor;
 }
 if (\$cursor) {
